@@ -1,0 +1,18 @@
+/* 
+ * App Container Styles
+ */
+
+.app {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Protected route loader */
+.protected-route-loader {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg-primary);
+}
+

@@ -1,0 +1,143 @@
+/* 
+ * Loader Component Styles
+ * Animated loading spinner with glow effects
+ */
+
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl);
+  gap: var(--spacing-lg);
+}
+
+.loader--fullscreen {
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-bg-primary);
+  z-index: 9999;
+}
+
+/* Spinner animation container */
+.loader-spinner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-spinner--small {
+  width: 32px;
+  height: 32px;
+}
+
+.loader-spinner--medium {
+  width: 56px;
+  height: 56px;
+}
+
+.loader-spinner--large {
+  width: 80px;
+  height: 80px;
+}
+
+/* Animated rings */
+.loader-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--color-accent-primary);
+  animation: spin 1.2s linear infinite;
+}
+
+.loader-spinner--small .loader-ring:nth-child(1) {
+  width: 32px;
+  height: 32px;
+}
+
+.loader-spinner--small .loader-ring:nth-child(2) {
+  width: 24px;
+  height: 24px;
+  animation-delay: -0.4s;
+  border-top-color: var(--color-accent-secondary);
+}
+
+.loader-spinner--small .loader-ring:nth-child(3) {
+  width: 16px;
+  height: 16px;
+  animation-delay: -0.8s;
+}
+
+.loader-spinner--medium .loader-ring:nth-child(1) {
+  width: 56px;
+  height: 56px;
+}
+
+.loader-spinner--medium .loader-ring:nth-child(2) {
+  width: 42px;
+  height: 42px;
+  animation-delay: -0.4s;
+  border-top-color: var(--color-accent-secondary);
+}
+
+.loader-spinner--medium .loader-ring:nth-child(3) {
+  width: 28px;
+  height: 28px;
+  animation-delay: -0.8s;
+}
+
+.loader-spinner--large .loader-ring:nth-child(1) {
+  width: 80px;
+  height: 80px;
+}
+
+.loader-spinner--large .loader-ring:nth-child(2) {
+  width: 60px;
+  height: 60px;
+  animation-delay: -0.4s;
+  border-top-color: var(--color-accent-secondary);
+}
+
+.loader-spinner--large .loader-ring:nth-child(3) {
+  width: 40px;
+  height: 40px;
+  animation-delay: -0.8s;
+}
+
+/* Center dot */
+.loader-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--color-accent-gradient);
+  border-radius: 50%;
+  box-shadow: var(--shadow-glow);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+/* Loading message */
+.loader-message {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Animations */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+}
+
